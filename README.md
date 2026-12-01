@@ -1,11 +1,13 @@
-# OpenOSC Theme Maker v1.0 by Nikonist
+# OpenOSC Theme Maker v1.0
 
 Desktop application for creating and editing **theme.json** files used by the [OpenOSC](https://github.com/bve/OpenOSC) firmware on **Zoyi ZT-703S** and **ZT-706S** multimeters / oscilloscopes.
 
 ## Features
 
+- Select device (ZT-706S / ZT-703S)
 - Live preview of Oscilloscope, Multimeter or Generator screens
 - Full palette editor (background, foreground, accent, grid, CH1/CH2, panel, muted, generator, math, reference, cursor)
+- Layout presets: Cards, Compact, Legacy
 - Built-in colour schemes: Default (Dark), High Contrast, Amber, Daylight
 - Generates firmware-compatible `theme.json` (schema 1)
 - Copy JSON to clipboard or save to disk

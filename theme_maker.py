@@ -125,20 +125,72 @@ def _make_default_elements(layout: str = "cards") -> Dict[str, List[Dict[str, An
     return {"scope": scope, "multimeter": meter, "generator": gen}
 
 
+# Plot section must match OpenOSC PlotJson::encode / PlotJson::parse.
+# mode MUST be one of: yt, xy, fft, yt_fft  (NOT "time")
+# reduction: peak | mean | auto
+# interpolation: linear | sinc | spline
 DEFAULT_PLOT = {
-    "mode": "time",
+    "mode": "yt",
     "style": "vectors",
     "grid": "full",
     "math": "off",
     "reduction": "peak",
     "interpolation": "sinc",
+    "zoom": 1,
+    "zoom_out": 1,
+    "pan_ppb": 0,
+    "pan_permille": 0,
+    "persistence_ms": 0,
+    "averaging": 1,
+    "lock_trigger": True,
+    "show_trigger": True,
+    "show_zero": True,
+    "glow": False,
+    "peak_hold": False,
+    "show_scale": True,
+    "grid_brightness": 100,
+    "fft": {
+        "channel": 0,
+        "window": "hann",
+        "scale": "dbfs",
+        "remove_dc": True,
+    },
+    "counter": {
+        "source": 0,
+        "average": 1,
+        "ppm": 0,
+    },
     "channels": [
-        {"position_permille": 500, "gain_percent": 100, "width": 1, "opacity": 255,
-         "visible": True, "invert": False, "trace_brightness": 100, "grade": "off"},
-        {"position_permille": 500, "gain_percent": 100, "width": 1, "opacity": 255,
-         "visible": True, "invert": False, "trace_brightness": 100, "grade": "off"},
+        {
+            "position_permille": 500,
+            "gain_percent": 100,
+            "width": 1,
+            "opacity": 255,
+            "visible": True,
+            "invert": False,
+            "trace_brightness": 100,
+            "grade": "off",
+        },
+        {
+            "position_permille": 500,
+            "gain_percent": 100,
+            "width": 1,
+            "opacity": 255,
+            "visible": True,
+            "invert": False,
+            "trace_brightness": 100,
+            "grade": "off",
+        },
     ],
-    "cursors": {"time": False, "voltage": False, "channel": 0, "a_x": 250, "b_x": 750, "a_y": 250, "b_y": 750},
+    "cursors": {
+        "time": False,
+        "voltage": False,
+        "channel": 0,
+        "a_x": 250,
+        "b_x": 750,
+        "a_y": 250,
+        "b_y": 750,
+    },
 }
 
 
@@ -176,12 +228,25 @@ class ThemeModel:
         Only writes element properties that differ from the stock defaults
         for the chosen layout (matches firmware ThemeJson::encode behaviour).
         """
+        # Ensure plot is firmware-valid (mode must be yt/xy/fft/yt_fft)
+        plot = deepcopy(self.plot)
+        mode = plot.get("mode", "yt")
+        if mode not in ("yt", "xy", "fft", "yt_fft"):
+            plot["mode"] = "yt"
+        # Fill any missing keys from DEFAULT_PLOT so the device parser is happy
+        for k, v in DEFAULT_PLOT.items():
+            if k not in plot:
+                plot[k] = deepcopy(v)
+            elif k in ("fft", "counter", "cursors") and isinstance(v, dict) and isinstance(plot.get(k), dict):
+                for sk, sv in v.items():
+                    plot[k].setdefault(sk, deepcopy(sv))
+
         defaults = _make_default_elements(self.layout)
         doc: Dict[str, Any] = {
             "schema": self.schema,
             "palette_revision": self.palette_revision,
             "layout": self.layout,
-            "plot": self.plot,
+            "plot": plot,
             "colors": {k: v.upper() if isinstance(v, str) else v for k, v in self.colors.items()},
         }
         for screen in SCREEN_KEYS:
@@ -211,7 +276,25 @@ class ThemeModel:
                 if k in self.colors and isinstance(v, str):
                     self.colors[k] = v if v.startswith("#") else f"#{v}"
         if "plot" in data:
-            self.plot.update(data["plot"])
+            # Deep-merge plot so nested fft/counter/channels are preserved
+            incoming = data["plot"]
+            for k, v in incoming.items():
+                if k in ("fft", "counter", "cursors") and isinstance(v, dict):
+                    self.plot.setdefault(k, {})
+                    if isinstance(self.plot[k], dict):
+                        self.plot[k].update(v)
+                    else:
+                        self.plot[k] = v
+                elif k == "channels" and isinstance(v, list):
+                    self.plot["channels"] = v
+                else:
+                    self.plot[k] = v
+            # Firmware only accepts yt / xy / fft / yt_fft
+            mode = self.plot.get("mode", "yt")
+            if mode in ("time", "Time", "yt_time"):
+                self.plot["mode"] = "yt"
+            elif mode not in ("yt", "xy", "fft", "yt_fft"):
+                self.plot["mode"] = "yt"
         defaults = _make_default_elements(self.layout)
         for screen in SCREEN_KEYS:
             if screen not in data:
