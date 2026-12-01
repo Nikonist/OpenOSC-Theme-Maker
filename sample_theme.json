@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "palette_revision": 1,
+  "layout": "cards",
+  "plot": {
+    "mode": "time",
+    "style": "vectors",
+    "grid": "full",
+    "math": "off",
+    "reduction": "peak",
+    "interpolation": "sinc",
+    "channels": [
+      {
+        "position_permille": 500,
+        "gain_percent": 100,
+        "width": 1,
+        "opacity": 255,
+        "visible": true,
+        "invert": false,
+        "trace_brightness": 100,
+        "grade": "off"
+      },
+      {
+        "position_permille": 500,
+        "gain_percent": 100,
+        "width": 1,
+        "opacity": 255,
+        "visible": true,
+        "invert": false,
+        "trace_brightness": 100,
+        "grade": "off"
+      }
+    ],
+    "cursors": {
+      "time": false,
+      "voltage": false,
+      "channel": 0,
+      "a_x": 250,
+      "b_x": 750,
+      "a_y": 250,
+      "b_y": 750
+    }
+  },
+  "colors": {
+    "background": "#0B1120",
+    "foreground": "#E2E8F0",
+    "accent": "#38BDF8",
+    "grid": "#243449",
+    "channel1": "#FACC15",
+    "channel2": "#38BDF8",
+    "panel": "#132034",
+    "muted": "#94A3B8",
+    "generator": "#FB923C",
+    "math": "#4ADE80",
+    "reference": "#A78BFA",
+    "cursor": "#E2E8F0"
+  },
+  "scope": [
+    {
+      "id": "status",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "waveform",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "measurements",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "reading",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "unit",
+      "color": "#38BDF8"
+    },
+    {
+      "id": "icon",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "parameters",
+      "color": "#FACC15"
+    },
+    {
+      "id": "details",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "preview",
+      "color": "#38BDF8"
+    }
+  ],
+  "multimeter": [
+    {
+      "id": "status",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "waveform",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "measurements",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "reading",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "unit",
+      "color": "#38BDF8"
+    },
+    {
+      "id": "icon",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "parameters",
+      "color": "#38BDF8"
+    },
+    {
+      "id": "details",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "preview",
+      "color": "#38BDF8"
+    }
+  ],
+  "generator": [
+    {
+      "id": "status",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "waveform",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "measurements",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "reading",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "unit",
+      "color": "#38BDF8"
+    },
+    {
+      "id": "icon",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "parameters",
+      "color": "#FB923C"
+    },
+    {
+      "id": "details",
+      "color": "#E2E8F0"
+    },
+    {
+      "id": "preview",
+      "color": "#38BDF8"
+    }
+  ]
+}
